@@ -1,37 +1,36 @@
-# Week 4 Day 5 – Work Log
+## Week 4 – Day 5: Data Analysis Capstone
 
-## Project
+### Project
 
-Retail Sales & Profitability Analysis
+Retail Sales Analysis using the Sample Superstore dataset.
 
-## Work Completed
+### Work Completed
 
-- Downloaded and inspected the Kaggle Sample Superstore dataset.
-- Performed data cleaning using Pandas.
-- Conducted Exploratory Data Analysis.
+- Selected and inspected the Kaggle Sample Superstore dataset.
+- Cleaned the dataset and checked missing values and duplicates.
+- Performed exploratory data analysis using Pandas.
+- Analyzed sales by category, region, and month.
+- Conducted correlation analysis and regional profit hypothesis testing.
+- Identified profitable and loss-making product sub-categories.
 - Created visualizations using Matplotlib and Seaborn.
-- Performed correlation analysis and hypothesis testing.
-- Developed an interactive Power BI dashboard.
+- Created a Power BI dashboard: `Retail_Sales_Dashboard.pbix`.
 - Prepared an executive summary with business recommendations.
 
-## Tools Used
+### Tools Used
 
-Python, Pandas, NumPy, Matplotlib, Seaborn, Jupyter Notebook and Power BI.
+Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy, Jupyter Notebook, Power BI, Git and GitHub.
 
-## CIA Research Activity
+### Deliverables
 
-Research topic: What does a strong data analyst portfolio project look like on GitHub?
+- `capstone_analysis.ipynb`
+- `Retail_Sales_Dashboard.pbix`
+- `executive_summary.md`
+- `work_log.md`
 
-## CIA Review Activity
+### Learning Outcome
 
-Reviewed the executive summary and considered improvements for a business audience.
+Learned how to transform raw retail data into business insights through data cleaning, exploratory analysis, statistical testing, visualization, and dashboard development.
 
-## Dashboard
+### CIA Activities
 
-Power BI file: Retail_Sales_Dashboard.pbix
-
-Dashboard link: To be added if published online.
-
-## Learning Outcome
-
-Learned how to perform end-to-end data analysis and translate analytical findings into actionable business recommendations.
+Record the actual CIA review, portfolio research, and feedback completed here.
