@@ -1,0 +1,41 @@
+Query 1: What is the total sales amount?
+Answer: 3690000.0
+
+Query 2: Which region has the highest total sales?
+Answer: Region with the highest sales is karnataka. 
+
+Query 3: Which product has the highest sales?
+Answer:   product  sales_amount
+0  laptop       77500.0
+
+Query 4: Which category has the highest total profit?
+Answer: The category with the highest total profit is electronics.
+
+Query 5: What is the average sales amount?
+Answer: 30750.0
+
+Query 6: Which region has the highest average profit?
+Answer: Unfortunately, I was not able to answer your question, because of the following error:
+
+No code found in the response
+
+
+Query 7: What is the total quantity sold?
+Answer: 462.0
+
+Query 8: Show total sales for each category.
+Answer: Unfortunately, I was not able to answer your question, because of the following error:
+
+Result must be in the format of dictionary of type and value
+
+
+Query 9: Which month has the highest sales?
+Answer: The month with the highest sales is 6-03.
+
+Query 10: Show the top 5 products based on total sales.
+Answer:   product  sales_amount
+2  laptop     1410000.0
+3  mobile      900000.0
+6  tablet      480000.0
+0   chair      324000.0
+5   table      240000.0
