@@ -1,0 +1,12 @@
+100K ROW DATA ANALYSIS
+
+Pandas:
+{'total_sales': 187500000, 'region_sales': {'East': 37500000, 'North': 75000000, 'South': 50000000, 'West': 25000000}, 'category_sales': {'Clothing': 37500000, 'Electronics': 50000000, 'Food': 25000000, 'Furniture': 75000000}, 'average_profit': 375.0, 'high_value_sales': 25000}
+
+DuckDB:
+{'total_sales': 187500000, 'region_sales': {'East': 37500000, 'West': 25000000, 'South': 50000000, 'North': 75000000}, 'category_sales': {'Clothing': 37500000, 'Food': 25000000, 'Furniture': 75000000, 'Electronics': 50000000}, 'average_profit': 375.0, 'high_value_sales': 25000}
+
+Polars:
+{'total_sales': 187500000, 'region_sales': {'South': 50000000, 'North': 75000000, 'East': 37500000, 'West': 25000000}, 'category_sales': {'Electronics': 50000000, 'Furniture': 75000000, 'Clothing': 37500000, 'Food': 25000000}, 'average_profit': 375.0, 'high_value_sales': 25000}
+
+All three libraries passed validation.

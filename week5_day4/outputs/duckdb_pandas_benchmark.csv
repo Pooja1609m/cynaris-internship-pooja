@@ -1,0 +1,6 @@
+Query,DuckDB_Time_Seconds,Pandas_Time_Seconds
+Q1_Total_Sales_By_Region,0.03305,0.027592
+Q2_Sales_By_Category,0.016982,0.026133
+Q3_Monthly_Sales,0.029958,0.764812
+Q4_Average_Profit_By_Region,0.015949,0.02223
+Q5_Top_Products,0.012434,0.01398
