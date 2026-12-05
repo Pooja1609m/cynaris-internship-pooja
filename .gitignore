@@ -8,3 +8,7 @@ pandasai.log
 # Environment and virtual environment
 .env
 .venv_w5d1/
+.venv_w6d1/
+.env
+__pycache__/
+*.pyc
