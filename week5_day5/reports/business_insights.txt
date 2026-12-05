@@ -1,0 +1,6 @@
+AI-ASSISTED BUSINESS INSIGHTS
+
+- Highest sales region: karnataka with sales of 1674000.00
+- Top sales category: electronics with sales of 2790000.00
+- Average sales amount: 30750.00
+- Total sales amount: 3690000.00
