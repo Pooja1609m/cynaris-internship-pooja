@@ -1,2 +1,10 @@
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+# PandasAI and Ollama generated files
+OllamaSetup.exe
+cache/
+exports/
+pandasai.log
+# Environment and virtual environment
+.env
+.venv_w5d1/
