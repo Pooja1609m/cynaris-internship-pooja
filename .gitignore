@@ -20,3 +20,5 @@ __pycache__/
 Docker Desktop Installer.exe
 # W7D1 generated logs
 week7_day1/logs/*.log
+# Week 7 Day 2 virtual environment
+.venv_w7d2/
