@@ -1,0 +1,11 @@
+question,sql,status,result
+Total sales,SELECT SUM(sales_amount) FROM sales,PASS,"[{""SUM(sales_amount)"":3690000.0}]"
+Average sales,SELECT AVG(sales_amount) FROM sales,PASS,"[{""AVG(sales_amount)"":30750.0}]"
+Total profit,SELECT SUM(profit) FROM sales,PASS,"[{""SUM(profit)"":576000.0}]"
+Average profit,SELECT AVG(profit) FROM sales,PASS,"[{""AVG(profit)"":4800.0}]"
+Total records,SELECT COUNT(*) FROM sales,PASS,"[{""COUNT(*)"":120}]"
+Sales by region,"SELECT region, SUM(sales_amount) FROM sales GROUP BY region",PASS,"[{""region"":""karnataka"",""SUM(sales_amount)"":1674000.0},{""region"":""kerala"",""SUM(sales_amount)"":876000.0},{""region"":""tamil nadu"",""SUM(sales_amount)"":1140000.0}]"
+Sales by category,"SELECT category, SUM(sales_amount) FROM sales GROUP BY category",PASS,"[{""category"":""clothing"",""SUM(sales_amount)"":336000.0},{""category"":""electronics"",""SUM(sales_amount)"":2790000.0},{""category"":""furniture"",""SUM(sales_amount)"":564000.0}]"
+Top selling product,"SELECT product, SUM(sales_amount) AS total FROM sales GROUP BY product ORDER BY total DESC LIMIT 1",PASS,"[{""product"":""laptop"",""total"":1410000.0}]"
+Total quantity sold,SELECT SUM(quantity) FROM sales,PASS,"[{""SUM(quantity)"":462.0}]"
+Monthly sales,"SELECT strftime('%Y-%m', sale_date) AS month, SUM(sales_amount) FROM sales GROUP BY month ORDER BY month",PASS,"[{""month"":""2026-01"",""SUM(sales_amount)"":1110000.0},{""month"":""2026-02"",""SUM(sales_amount)"":660000.0},{""month"":""2026-03"",""SUM(sales_amount)"":1200000.0},{""month"":""2026-04"",""SUM(sales_amount)"":720000.0}]"
