@@ -1,43 +1,67 @@
 
-"""
-W6D2 - Vanna Training
-Custom SQL Patterns for Domain Data
-"""
-
-import sqlite3
+import asyncio
+import sys
 from pathlib import Path
 
-# Database configuration
 BASE_DIR = Path(__file__).resolve().parent.parent
-DB_PATH = BASE_DIR / "week6_day1" / "sales.db"
+sys.path.insert(0, str(BASE_DIR))
 
-def inspect_database():
-    """Display database tables and their columns."""
+from week6_day1.vanna_agent import agent
+from week6_day2.training_examples import training_examples
+from vanna.core.tool import ToolContext
+from vanna.core.user import User
 
-    if not DB_PATH.exists():
-        raise FileNotFoundError(f"Database not found: {DB_PATH}")
 
-    conn = sqlite3.connect(DB_PATH)
-    cursor = conn.cursor()
+async def train_agent():
 
-    tables = cursor.execute(
-        "SELECT name FROM sqlite_master WHERE type='table'"
-    ).fetchall()
+    user = User(
+        id="local_user",
+        email="local@example.com",
+        group_memberships=["admin", "user"]
+    )
 
-    print("DATABASE TABLES")
+    context = ToolContext(
+        user=user,
+        conversation_id="w6d2_training",
+        request_id="training_001",
+        agent_memory=agent.agent_memory
+    )
 
-    for (table_name,) in tables:
-        print(f"\nTable: {table_name}")
+    schema = """
+    SQLite database table: sales
 
-        columns = cursor.execute(
-            f'PRAGMA table_info("{table_name}")'
-        ).fetchall()
+    Columns:
+    sale_id, sale_date, region, category,
+    product, quantity, sales_amount, profit.
 
-        for column in columns:
-            print(f"  {column[1]} - {column[2]}")
+    Important:
+    - Total sales = SUM(sales_amount)
+    - Total profit = SUM(profit)
+    - Units sold = SUM(quantity)
+    - Monthly trends use sale_date.
+    - Never use a column named sales.
+    """
 
-    conn.close()
+    await agent.agent_memory.save_text_memory(
+        content=schema,
+        context=context
+    )
+
+    for example in training_examples:
+        await agent.agent_memory.save_tool_usage(
+            question=example["question"],
+            tool_name="run_sql",
+            args={"sql": example["sql"].strip()},
+            context=context,
+            success=True,
+            metadata={"source": "W6D2 SQL training example"}
+        )
+
+        print("Saved:", example["question"])
+
+    print("\nVanna training examples saved successfully!")
+    print("Total examples:", len(training_examples))
 
 
 if __name__ == "__main__":
-    inspect_database()
+    asyncio.run(train_agent())
