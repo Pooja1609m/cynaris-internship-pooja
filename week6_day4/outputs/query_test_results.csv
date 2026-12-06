@@ -1,0 +1,11 @@
+question,sql,status,result
+Total sales,SELECT SUM(sales_amount) FROM sales,PASS,"[(3690000.0,)]"
+Total profit,SELECT SUM(profit) FROM sales,PASS,"[(576000.0,)]"
+Total units sold,SELECT SUM(quantity) FROM sales,PASS,"[(462.0,)]"
+Sales by region,"SELECT region, SUM(sales_amount) FROM sales GROUP BY region",PASS,"[('karnataka', 1674000.0), ('kerala', 876000.0), ('tamil nadu', 1140000.0)]"
+Sales by category,"SELECT category, SUM(sales_amount) FROM sales GROUP BY category",PASS,"[('clothing', 336000.0), ('electronics', 2790000.0), ('furniture', 564000.0)]"
+Top products,"SELECT product, SUM(sales_amount) AS total FROM sales GROUP BY product ORDER BY total DESC LIMIT 5",PASS,"[('laptop', 1410000.0), ('mobile', 900000.0), ('tablet', 480000.0), ('chair', 324000.0), ('table', 240000.0)]"
+Average sales,SELECT AVG(sales_amount) FROM sales,PASS,"[(30750.0,)]"
+Highest sale,SELECT MAX(sales_amount) FROM sales,PASS,"[(77500.0,)]"
+Monthly sales,"SELECT strftime('%Y-%m', sale_date), SUM(sales_amount) FROM sales GROUP BY strftime('%Y-%m', sale_date) ORDER BY 1",PASS,"[('2026-01', 1110000.0), ('2026-02', 660000.0), ('2026-03', 1200000.0), ('2026-04', 720000.0)]"
+Profit by region,"SELECT region, SUM(profit) FROM sales GROUP BY region",PASS,"[('karnataka', 240000.0), ('kerala', 150000.0), ('tamil nadu', 186000.0)]"
