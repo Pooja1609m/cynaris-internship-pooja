@@ -12,3 +12,11 @@ pandasai.log
 .env
 __pycache__/
 *.pyc
+# W7D1 virtual environment
+.venv_w7d1/
+
+# Temporary files
+29c8d2387b3ef2b3/
+Docker Desktop Installer.exe
+# W7D1 generated logs
+week7_day1/logs/*.log

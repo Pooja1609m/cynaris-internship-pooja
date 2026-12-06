@@ -1,0 +1,4 @@
+question,pandasai_answer,manual_pandas_answer,accuracy
+What is the total sales amount?,3690000.0,3690000.0,Correct
+What is the total profit?,"Result must be in the format of dictionary of type and value like `result = {""type"": ..., ""value"": ... }`",576000.0,Needs Review
+Which region has the highest sales?,The region with the highest sales is karnataka.,karnataka,Correct
