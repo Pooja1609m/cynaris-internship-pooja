@@ -1,0 +1,43 @@
+@'
+
+# Week 6 Day 5 - Natural Language SQL Dashboard
+
+## Objective
+
+Build an AI-powered SQL analyst using Vanna AI, Qwen 2.5:3b, and SQLite.
+
+## Dataset
+
+Reused the existing sales database from Week 6 Day 1.
+Table: sales
+
+Columns: sale_id, sale_date, region, category, product, quantity, sales_amount, profit.
+
+## Training
+
+Trained the Vanna agent with 5 question-SQL examples.
+
+## AI Testing
+
+Tested 10 natural-language questions.
+All 10 returned SQL query results successfully.
+
+## CIA API
+
+Endpoint: POST /cia/sql-analyst
+
+Run:
+uvicorn week6_day5.cia_api:app --reload --port 8001
+
+Example request:
+{"question": "What are the total sales?"}
+
+## API Verification
+
+Interaction 1: Total sales = 3690000.0
+Interaction 2: Highest sales region = Karnataka (1674000.0)
+
+## Technologies
+
+Python, Vanna AI, Qwen 2.5:3b, SQLite, FastAPI, Pydantic.
+'@ | Set-Content week6_day5\README.md
