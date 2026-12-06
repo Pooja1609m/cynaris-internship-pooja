@@ -1,0 +1,11 @@
+query_number,question,answer,status
+1,What is the total sales amount?,3690000.0,Success
+2,What is the total profit?,"Result must be in the format of dictionary of type and value like `result = {""type"": ..., ""value"": ... }`",Failed
+3,Which region has the highest sales?,The region with the highest sales is karnataka.,Success
+4,Which product has the highest sales?,The product with the highest sales is laptop.,Success
+5,What is the average sales amount?,30750.0,Success
+6,Which category has the highest profit?,electronics,Success
+7,What is the total quantity sold?,186.0,Success
+8,How many sales records are present?,"Unfortunately, I was not able to get your answer. Please try again.",Success
+9,Which region has the highest average profit?,"Unfortunately, I was not able to get your answer. Please try again.",Success
+10,Show the total sales by category.,"Unfortunately, I was not able to get your answer. Please try again.",Success
