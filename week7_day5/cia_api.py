@@ -7,6 +7,9 @@ import io
 import pandas as pd
 import plotly.express as px
 import plotly.utils
+from fastapi.responses import FileResponse
+from groq import Groq
+from week8_day1.ppt_export import create_executive_ppt
 
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -266,3 +269,238 @@ def get_dataset(dataset_id: str):
         "columns": list(df.columns),
         "preview": df.head().fillna("").to_dict(orient="records")
     }
+
+# ==========================================
+# W8D1 - EXECUTIVE SUMMARY GENERATION
+# ==========================================
+
+reports = {}
+
+REPORT_DIR = os.path.join(BASE_DIR, "executive_reports")
+os.makedirs(REPORT_DIR, exist_ok=True)
+
+
+def generate_five_insights(df):
+    """Generate five factual insights from the uploaded dataset."""
+
+    insights = []
+
+    # Insight 1: Dataset quality
+    insights.append(
+        f"The dataset contains {len(df)} rows and "
+        f"{len(df.columns)} columns, with "
+        f"{df.isna().sum().sum()} missing values and "
+        f"{df.duplicated().sum()} duplicate rows."
+    )
+
+    numeric_columns = df.select_dtypes(
+        include="number"
+    ).columns.tolist()
+
+    categorical_columns = df.select_dtypes(
+        include=["object", "category"]
+    ).columns.tolist()
+
+    date_columns = [
+        col for col in df.columns
+        if "date" in col.lower() or "time" in col.lower()
+    ]
+
+    # Insight 2: Numeric performance
+    if numeric_columns:
+        col = numeric_columns[0]
+        insights.append(
+            f"The average {col} is {df[col].mean():,.2f}, "
+            f"with a total of {df[col].sum():,.2f}."
+        )
+    else:
+        insights.append(
+            "The dataset contains no numeric columns for numerical analysis."
+        )
+
+    # Insight 3: Category analysis
+    if categorical_columns:
+        col = categorical_columns[0]
+        counts = df[col].dropna().astype(str).value_counts()
+
+        if not counts.empty:
+            insights.append(
+                f"For {col}, the most frequent value is "
+                f"{counts.index[0]}, appearing {counts.iloc[0]} times."
+            )
+        else:
+            insights.append(
+                f"The {col} column has no non-empty values."
+            )
+    else:
+        insights.append("No categorical columns were found.")
+
+    # Insight 4: Date range
+    date_found = False
+
+    for col in date_columns:
+        dates = pd.to_datetime(
+            df[col], errors="coerce"
+        ).dropna()
+
+        if not dates.empty:
+            insights.append(
+                f"The {col} column covers the period from "
+                f"{dates.min().date()} to {dates.max().date()}."
+            )
+            date_found = True
+            break
+
+    if not date_found:
+        insights.append(
+            "No usable date column was found for time-based trend analysis."
+        )
+
+    # Insight 5: Numeric range
+    if numeric_columns:
+        col = numeric_columns[0]
+        insights.append(
+            f"The minimum {col} is {df[col].min():,.2f} "
+            f"and the maximum is {df[col].max():,.2f}."
+        )
+    else:
+        insights.append(
+            "Further numerical analysis requires numeric data columns."
+        )
+
+    return insights
+
+
+@app.post("/cia/executive-summary")
+async def create_executive_summary(request: QueryRequest):
+
+    dataset_id = request.dataset_id
+
+    if dataset_id not in datasets:
+        raise HTTPException(
+            status_code=404,
+            detail="Dataset not found. Upload the CSV again."
+        )
+
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise HTTPException(
+            status_code=500,
+            detail="GROQ_API_KEY is not configured."
+        )
+
+    try:
+        df = datasets[dataset_id]
+
+        # Generate five factual insights
+        insights = generate_five_insights(df)
+
+        # Connect to Groq
+        client = Groq(api_key=api_key)
+
+        prompt = (
+            "You are a professional business data analyst. "
+            "Create an executive summary of approximately 200 words "
+            "using these five factual data insights:\n\n"
+            + "\n".join(
+                f"{i + 1}. {insight}"
+                for i, insight in enumerate(insights)
+            )
+            + "\n\nInclude overall performance, key findings, "
+            "opportunities, risks and actionable recommendations. "
+            "Do not invent facts or numbers."
+        )
+
+        response = client.chat.completions.create(
+            model="openai/gpt-oss-120b",
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        "You are an expert business intelligence analyst."
+                    )
+                },
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ],
+            temperature=0.3,
+            max_tokens=600
+        )
+
+        summary = response.choices[0].message.content.strip()
+
+        # General recommendations based on the analysis workflow
+        recommendations = [
+            "Investigate missing values and duplicate records before reporting.",
+            "Review numerical metrics to identify performance opportunities.",
+            "Monitor the most frequent category and evaluate its significance.",
+            "Use available date information to track performance over time.",
+            "Review minimum, maximum and average values for unusual patterns."
+        ]
+
+        # Generate PowerPoint
+        report_id = str(uuid.uuid4())
+
+        ppt_path = os.path.join(
+            REPORT_DIR,
+            f"executive_report_{report_id}.pptx"
+        )
+
+        create_executive_ppt(
+            insights=insights,
+            recommendations=recommendations,
+            summary=summary,
+            output_path=ppt_path
+        )
+
+        reports[report_id] = ppt_path
+
+        return {
+            "message": "Executive report generated successfully",
+            "report_id": report_id,
+            "insights": insights,
+            "summary": summary,
+            "recommendations": recommendations,
+            "rows_analyzed": len(df),
+            "columns_analyzed": len(df.columns),
+            "ppt_download_url": (
+                f"/cia/executive-summary/{report_id}/ppt"
+            )
+        }
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Executive report generation failed: {str(exc)}"
+        )
+
+
+@app.get("/cia/executive-summary/{report_id}/ppt")
+def download_executive_ppt(report_id: str):
+
+    if report_id not in reports:
+        raise HTTPException(
+            status_code=404,
+            detail="Executive report not found."
+        )
+
+    ppt_path = reports[report_id]
+
+    if not os.path.exists(ppt_path):
+        raise HTTPException(
+            status_code=404,
+            detail="PowerPoint file not found."
+        )
+
+    return FileResponse(
+        path=ppt_path,
+        filename="CIA_Executive_Report.pptx",
+        media_type=(
+            "application/vnd.openxmlformats-officedocument."
+            "presentationml.presentation"
+        )
+    )
+
