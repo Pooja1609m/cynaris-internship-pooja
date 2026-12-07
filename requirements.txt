@@ -1,0 +1,13 @@
+
+fastapi
+uvicorn[standard]
+pandas
+plotly
+groq
+pandasai
+pydantic
+python-multipart
+python-pptx
+matplotlib
+openpyxl
+requests
