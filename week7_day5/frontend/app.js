@@ -154,3 +154,62 @@ function escapeHTML(value) {
         "'": "&#39;"
     })[character]);
 }
+// ==========================================
+// W8D1 - EXECUTIVE SUMMARY GENERATION
+// ==========================================
+
+async function generateExecutiveReport() {
+    if (!datasetId) {
+        alert("Please upload a CSV file first.");
+        return;
+    }
+
+    const status = document.getElementById("reportStatus");
+    const summaryBox = document.getElementById("executiveSummary");
+    const insightBox = document.getElementById("insightList");
+    const downloadBox = document.getElementById("pptDownload");
+
+    status.textContent = "Generating executive summary and PowerPoint...";
+    summaryBox.textContent = "";
+    insightBox.innerHTML = "";
+    downloadBox.innerHTML = "";
+
+    try {
+        const response = await fetch(`${API_URL}/cia/executive-summary`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                dataset_id: datasetId,
+                question: "Generate executive summary"
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.detail || "Report generation failed.");
+        }
+
+        status.textContent = "Executive report generated successfully!";
+
+        summaryBox.textContent = result.summary;
+
+        insightBox.innerHTML = `
+            <h3>Five Data Insights</h3>
+            <ol>
+                ${result.insights.map(item => `<li>${escapeHTML(item)}</li>`).join("")}
+            </ol>
+        `;
+
+        downloadBox.innerHTML = `
+            <a href="${API_URL}${result.ppt_download_url}" download>
+                Download Executive PowerPoint
+            </a>
+        `;
+
+    } catch (error) {
+        status.textContent = "Error: " + error.message;
+    }
+}
