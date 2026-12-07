@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIA - AI Data Analyst</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>CIA - AI Data Analyst</h1>
+            <p>Upload your sales data and ask questions using AI.</p>
+        </header>
+
+        <section class="card">
+            <h2>1. Upload CSV Dataset</h2>
+            <input type="file" id="csvFile" accept=".csv">
+            <button id="uploadBtn" onclick="uploadCSV()">Upload CSV</button>
+            <p id="uploadStatus"></p>
+            <div id="datasetInfo"></div>
+        </section>
+
+        <section class="card">
+            <h2>2. Ask Your Data</h2>
+            <textarea id="question"
+                placeholder="Example: Which category generates the highest sales revenue?"></textarea>
+            <button id="analyzeBtn" onclick="analyzeData()">Analyze Data</button>
+            <p id="analysisStatus"></p>
+            <div id="answer"></div>
+        </section>
+
+        <section class="card">
+            <h2>3. Data Visualization</h2>
+            <canvas id="salesChart"></canvas>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
