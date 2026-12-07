@@ -29,3 +29,13 @@ week7_day1/logs/*.log
 # Python cache
 __pycache__/
 *.pyc
+# W8D2 generated reports and temporary files
+week7_day5/business_reports/
+week7_day5/executive_reports/
+week7_day5/cia_api_backup.py
+week7_day5/cia_api_damaged.py
+week8_day2/__pycache__/
+week8_day2/business_recommendations_report.pptx
+week8_day2/business_recommendations_report_test.pptx
+# Office temporary lock files
+~$*.pptx

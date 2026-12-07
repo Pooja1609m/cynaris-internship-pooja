@@ -10,6 +10,8 @@ import plotly.utils
 from fastapi.responses import FileResponse
 from groq import Groq
 from week8_day1.ppt_export import create_executive_ppt
+from week8_day2.business_narrative import generate_business_narrative
+from week8_day2.ppt_export import create_business_ppt
 
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -498,6 +500,252 @@ def download_executive_ppt(report_id: str):
     return FileResponse(
         path=ppt_path,
         filename="CIA_Executive_Report.pptx",
+        media_type=(
+            "application/vnd.openxmlformats-officedocument."
+            "presentationml.presentation"
+        )
+    )
+
+# ==========================================
+# W8D2 - AI BUSINESS RECOMMENDATIONS
+# ==========================================
+
+BUSINESS_REPORT_DIR = os.path.join(
+    BASE_DIR,
+    "business_reports"
+)
+
+os.makedirs(BUSINESS_REPORT_DIR, exist_ok=True)
+
+business_reports = {}
+
+
+def generate_business_insights(df):
+    """Generate exactly five factual business insights."""
+
+    insights = []
+
+    # Insight 1: Dataset quality
+    insights.append(
+        f"The dataset contains {len(df)} records and "
+        f"{len(df.columns)} columns, with "
+        f"{df.isna().sum().sum()} missing values and "
+        f"{df.duplicated().sum()} duplicate records."
+    )
+
+    # Prepare numeric sales and profit columns
+    sales_col = "sales_amount" if "sales_amount" in df.columns else None
+    profit_col = "profit" if "profit" in df.columns else None
+
+    numeric_cols = df.select_dtypes(include="number").columns.tolist()
+
+    if sales_col:
+        sales = pd.to_numeric(df[sales_col], errors="coerce")
+        insights.append(
+            f"Total sales are {sales.sum():,.2f}, "
+            f"with average sales of {sales.mean():,.2f}."
+        )
+    elif numeric_cols:
+        col = numeric_cols[0]
+        values = pd.to_numeric(df[col], errors="coerce")
+        insights.append(
+            f"The average {col} is {values.mean():,.2f}, "
+            f"with a total of {values.sum():,.2f}."
+        )
+    else:
+        insights.append("No numeric sales data was available for analysis.")
+
+    if profit_col:
+        profit = pd.to_numeric(df[profit_col], errors="coerce")
+        insights.append(
+            f"Total profit is {profit.sum():,.2f}, "
+            f"with average profit of {profit.mean():,.2f}."
+        )
+    else:
+        insights.append("A dedicated profit column was not available.")
+
+    # Insight 4: Top-performing region
+    if sales_col and "region" in df.columns:
+        temp = pd.DataFrame({
+            "region": df["region"],
+            "sales": sales
+        }).dropna()
+
+        region_sales = temp.groupby("region")["sales"].sum()
+
+        if not region_sales.empty:
+            top_region = region_sales.idxmax()
+            insights.append(
+                f"The highest-sales region is {top_region}, "
+                f"with sales of {region_sales.max():,.2f}."
+            )
+        else:
+            insights.append("Region-wise sales could not be calculated.")
+    else:
+        insights.append("Region-wise sales analysis was not available.")
+
+    # Insight 5: Top-performing category
+    if sales_col and "category" in df.columns:
+        temp = pd.DataFrame({
+            "category": df["category"],
+            "sales": sales
+        }).dropna()
+
+        category_sales = temp.groupby("category")["sales"].sum()
+
+        if not category_sales.empty:
+            top_category = category_sales.idxmax()
+            insights.append(
+                f"The highest-sales category is {top_category}, "
+                f"with sales of {category_sales.max():,.2f}."
+            )
+        else:
+            insights.append("Category-wise sales could not be calculated.")
+    else:
+        insights.append("Category-wise sales analysis was not available.")
+
+    return insights
+
+
+def generate_business_recommendations(insights):
+    """Generate five actionable recommendations using Groq."""
+
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise ValueError("GROQ_API_KEY environment variable is missing.")
+
+    client = Groq(api_key=api_key)
+
+    prompt = (
+        "You are a senior business consultant. "
+        "Based only on the five verified insights below, "
+        "write exactly five practical, actionable business recommendations. "
+        "Do not invent data, numbers, or findings. "
+        "Return only a numbered list.\n\n"
+        + "\n".join(
+            f"{i + 1}. {insight}"
+            for i, insight in enumerate(insights)
+        )
+    )
+
+    response = client.chat.completions.create(
+        model="openai/gpt-oss-120b",
+        messages=[
+            {
+                "role": "system",
+                "content": "You provide practical, evidence-based business recommendations."
+            },
+            {
+                "role": "user",
+                "content": prompt
+            }
+        ],
+        temperature=0.3,
+        max_tokens=500
+    )
+
+    result = response.choices[0].message.content.strip()
+
+    recommendations = []
+
+    for line in result.splitlines():
+        cleaned = line.strip()
+
+        if cleaned:
+            cleaned = cleaned.lstrip("0123456789.):- ").strip()
+
+            if cleaned:
+                recommendations.append(cleaned)
+
+    if len(recommendations) < 5:
+        raise ValueError(
+            "AI did not generate five recommendations. Please try again."
+        )
+
+    return recommendations[:5]
+
+
+@app.post("/cia/business-recommendations")
+async def create_business_recommendations(request: QueryRequest):
+
+    dataset_id = request.dataset_id
+
+    if dataset_id not in datasets:
+        raise HTTPException(
+            status_code=404,
+            detail="Dataset not found. Upload the CSV again."
+        )
+
+    try:
+        df = datasets[dataset_id]
+
+        # Generate five factual business insights
+        insights = generate_business_insights(df)
+
+        # Generate approximately 200-word AI narrative
+        summary = generate_business_narrative(insights)
+
+        # Generate five actionable recommendations
+        recommendations = generate_business_recommendations(insights)
+
+        # Create PowerPoint report
+        report_id = str(uuid.uuid4())
+
+        ppt_path = os.path.join(
+            BUSINESS_REPORT_DIR,
+            f"business_report_{report_id}.pptx"
+        )
+
+        create_business_ppt(
+            insights=insights,
+            recommendations=recommendations,
+            summary=summary,
+            output_path=ppt_path
+        )
+
+        business_reports[report_id] = ppt_path
+
+        return {
+            "message": "Business recommendations report generated successfully",
+            "report_id": report_id,
+            "insights": insights,
+            "summary": summary,
+            "recommendations": recommendations,
+            "rows_analyzed": len(df),
+            "columns_analyzed": len(df.columns),
+            "ppt_download_url": (
+                f"/cia/business-recommendations/{report_id}/ppt"
+            )
+        }
+
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Business recommendations generation failed: {str(exc)}"
+        )
+
+
+@app.get("/cia/business-recommendations/{report_id}/ppt")
+def download_business_ppt(report_id: str):
+
+    if report_id not in business_reports:
+        raise HTTPException(
+            status_code=404,
+            detail="Business report not found."
+        )
+
+    ppt_path = business_reports[report_id]
+
+    if not os.path.exists(ppt_path):
+        raise HTTPException(
+            status_code=404,
+            detail="PowerPoint file not found."
+        )
+
+    return FileResponse(
+        path=ppt_path,
+        filename="CIA_Business_Recommendations_Report.pptx",
         media_type=(
             "application/vnd.openxmlformats-officedocument."
             "presentationml.presentation"
