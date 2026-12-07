@@ -1,0 +1,3 @@
+model_name,registered_name,version,MAE,RMSE,R2
+RandomForest,W9D5_Sales_RandomForest,1,0.0,0.0,1.0
+LinearRegression,W9D5_Sales_LinearRegression,2,2233.606557377065,3675.1807813856904,0.9721908273584191
