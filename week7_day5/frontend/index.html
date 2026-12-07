@@ -11,11 +11,13 @@
 <body>
 
     <div class="container">
+
         <header>
             <h1>CIA - AI Data Analyst</h1>
             <p>Upload your sales data and ask questions using AI.</p>
         </header>
 
+        <!-- W7D5: CSV Upload -->
         <section class="card">
             <h2>1. Upload CSV Dataset</h2>
             <input type="file" id="csvFile" accept=".csv">
@@ -24,6 +26,7 @@
             <div id="datasetInfo"></div>
         </section>
 
+        <!-- W7D5: Ask Your Data -->
         <section class="card">
             <h2>2. Ask Your Data</h2>
             <textarea id="question"
@@ -33,28 +36,54 @@
             <div id="answer"></div>
         </section>
 
+        <!-- W7D5: Visualization -->
         <section class="card">
             <h2>3. Data Visualization</h2>
             <canvas id="salesChart"></canvas>
         </section>
+
+        <!-- W8D1: Executive Summary -->
+        <section class="card">
+            <h2>4. Executive Summary & PowerPoint</h2>
+
+            <button onclick="generateExecutiveReport()">
+                Generate Executive Report
+            </button>
+
+            <p id="reportStatus"></p>
+            <div id="executiveSummary"></div>
+            <div id="insightList"></div>
+            <div id="pptDownload"></div>
+        </section>
+
+        <!-- W8D2: Business Recommendations -->
+        <section class="card">
+            <h2>5. AI Business Recommendations</h2>
+
+            <p>
+                Generate five business insights, an AI executive narrative,
+                actionable recommendations, and a PowerPoint report.
+            </p>
+
+            <button id="businessReportBtn"
+                    onclick="generateBusinessReport()">
+                Generate Business Recommendations
+            </button>
+
+            <p id="businessReportStatus"></p>
+
+            <div id="businessInsights"></div>
+
+            <div id="businessNarrative"></div>
+
+            <div id="businessRecommendations"></div>
+
+            <div id="businessPptDownload"></div>
+        </section>
+
     </div>
 
     <script src="app.js"></script>
-<!-- W8D1 Executive Summary -->
-<section class="card">
-    <h2>4. Executive Summary & PowerPoint</h2>
 
-    <button onclick="generateExecutiveReport()">
-        Generate Executive Report
-    </button>
-
-    <p id="reportStatus"></p>
-
-    <div id="executiveSummary"></div>
-
-    <div id="insightList"></div>
-
-    <div id="pptDownload"></div>
-</section>
 </body>
 </html>
