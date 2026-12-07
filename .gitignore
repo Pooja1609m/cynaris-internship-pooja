@@ -39,3 +39,6 @@ week8_day2/business_recommendations_report.pptx
 week8_day2/business_recommendations_report_test.pptx
 # Office temporary lock files
 ~$*.pptx
+# MLflow generated files
+mlflow.db
+mlruns/
