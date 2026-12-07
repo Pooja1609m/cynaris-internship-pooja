@@ -76,3 +76,7 @@ All W8D3 tests passed successfully.
 
 Seven-slide PowerPoint report generated and validated successfully.
 
+\## Implementation Notes
+
+The W8D3 workflow builds on the tested W8D2 narrative and PowerPoint modules. This avoids duplicating working code while providing independent W8D3 validation and test evidence.
+
