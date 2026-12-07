@@ -1,0 +1,15 @@
+{
+    "experiment": "W9D5_Tracked_DA_Experiment_Pipeline",
+    "dataset": "week2_day4\\cleaned_dataset.csv",
+    "valid_rows": 120,
+    "training_rows": 96,
+    "testing_rows": 24,
+    "models_tracked": 2,
+    "selection_metric": "Lowest MAE",
+    "best_model": "W9D5_Sales_RandomForest",
+    "best_version": 1,
+    "best_MAE": 0.0,
+    "best_RMSE": 0.0,
+    "best_R2": 1.0,
+    "note": "Model performance requires further validation before production use."
+}
