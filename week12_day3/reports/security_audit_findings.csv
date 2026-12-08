@@ -1,0 +1,8 @@
+category,severity,status,details
+File access,Low,PASS,Sales CSV exists.
+Data integrity,Low,PASS,Successfully loaded 100000 rows and 8 columns.
+Missing values,Medium,PASS,Total missing values: 0
+Duplicate records,Medium,PASS,Duplicate rows: 0
+PII column scan,High,PASS,Potential sensitive columns: None found
+Hardcoded secrets scan,High,PASS,Potential hardcoded secrets found: 0. Values are not displayed.
+File accessibility,Low,PASS,Dataset is a readable regular file.
