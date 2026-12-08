@@ -1,0 +1,3 @@
+name,version,mae,rmse,r2
+Sales_LinearRegression,3,2233.606557377065,3675.1807813856904,0.9721908273584191
+Sales_RandomForest,2,0.0,0.0,1.0

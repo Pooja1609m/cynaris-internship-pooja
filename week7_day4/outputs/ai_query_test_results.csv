@@ -1,0 +1,11 @@
+test_number,question,generated_sql,result,status
+1,What are the total sales?,SELECT SUM(sales_amount) as total_sales FROM sales;,[{'total_sales': 3690000.0}],PASS
+2,What is the total profit across all sales records? Do not add any filters.,SELECT SUM(profit) AS total_profit FROM sales,[{'total_profit': 576000.0}],PASS
+3,How many sales records are present?,SELECT COUNT(*) as record_count FROM sales;,[{'record_count': 120}],PASS
+4,What is the average sales amount?,SELECT AVG(sales_amount) as average_sales FROM sales,[{'average_sales': 30750.0}],PASS
+5,What is the highest sale amount?,SELECT MAX(sales_amount) AS highest_sale_amount FROM sales;,[{'highest_sale_amount': 77500.0}],PASS
+6,What is the lowest sale amount?,SELECT MIN(sales_amount) FROM sales;,[{'MIN(sales_amount)': 10000.0}],PASS
+7,Which region has the highest sales?,"SELECT region, SUM(sales_amount) as total_sales FROM sales GROUP BY region ORDER BY total_sales DESC LIMIT 1","[{'region': 'karnataka', 'total_sales': 1674000.0}]",PASS
+8,Which category generates the highest revenue?,"SELECT category, SUM(sales_amount) AS total_revenue FROM sales GROUP BY category ORDER BY total_revenue DESC LIMIT 1","[{'category': 'electronics', 'total_revenue': 2790000.0}]",PASS
+9,Show me the top 5 products by sales.,"SELECT product, SUM(sales_amount) as total_sales FROM sales GROUP BY product ORDER BY total_sales DESC LIMIT 5","[{'product': 'laptop', 'total_sales': 1410000.0}, {'product': 'mobile', 'total_sales': 900000.0}, {'product': 'tablet', 'total_sales': 480000.0}, {'product': 'chair', 'total_sales': 324000.0}, {'product': 'table', 'total_sales': 240000.0}]",PASS
+10,Show monthly sales totals.,"SELECT strftime('%Y-%m', sale_date) as month, SUM(sales_amount) as total_sales FROM sales GROUP BY strftime('%Y-%m', sale_date) ORDER BY sale_date ASC","[{'month': '2026-01', 'total_sales': 1110000.0}, {'month': '2026-02', 'total_sales': 660000.0}, {'month': '2026-03', 'total_sales': 1200000.0}, {'month': '2026-04', 'total_sales': 720000.0}]",PASS

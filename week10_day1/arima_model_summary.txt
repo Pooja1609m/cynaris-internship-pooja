@@ -1,0 +1,25 @@
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:           sales_amount   No. Observations:                    4
+Model:                 ARIMA(1, 1, 1)   Log Likelihood                 -41.655
+Date:                Tue, 08 Dec 2026   AIC                             89.311
+Time:                        03:05:30   BIC                             86.606
+Sample:                    01-01-2026   HQIC                            83.875
+                         - 04-01-2026                                         
+Covariance Type:                  opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+ar.L1         -0.8770     10.144     -0.086      0.931     -20.759      19.005
+ma.L1          0.5682     22.800      0.025      0.980     -44.119      45.255
+sigma2      1.684e+11   5.08e-11   3.32e+21      0.000    1.68e+11    1.68e+11
+===================================================================================
+Ljung-Box (L1) (Q):                   0.55   Jarque-Bera (JB):                 0.47
+Prob(Q):                              0.46   Prob(JB):                         0.79
+Heteroskedasticity (H):                nan   Skew:                            -0.62
+Prob(H) (two-sided):                   nan   Kurtosis:                         1.50
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+[2] Covariance matrix is singular or near-singular, with condition number 5.54e+39. Standard errors may be unstable.
