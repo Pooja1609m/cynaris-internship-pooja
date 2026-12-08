@@ -1,0 +1,52 @@
+{
+    "audit": "W12D3 Security Audit on Data Platform",
+    "dataset": "week12_day2\\data\\sales_100k.csv",
+    "total_checks": 7,
+    "passed": 7,
+    "warnings": 0,
+    "failed": 0,
+    "findings": [
+        {
+            "category": "File access",
+            "severity": "Low",
+            "status": "PASS",
+            "details": "Sales CSV exists."
+        },
+        {
+            "category": "Data integrity",
+            "severity": "Low",
+            "status": "PASS",
+            "details": "Successfully loaded 100000 rows and 8 columns."
+        },
+        {
+            "category": "Missing values",
+            "severity": "Medium",
+            "status": "PASS",
+            "details": "Total missing values: 0"
+        },
+        {
+            "category": "Duplicate records",
+            "severity": "Medium",
+            "status": "PASS",
+            "details": "Duplicate rows: 0"
+        },
+        {
+            "category": "PII column scan",
+            "severity": "High",
+            "status": "PASS",
+            "details": "Potential sensitive columns: None found"
+        },
+        {
+            "category": "Hardcoded secrets scan",
+            "severity": "High",
+            "status": "PASS",
+            "details": "Potential hardcoded secrets found: 0. Values are not displayed."
+        },
+        {
+            "category": "File accessibility",
+            "severity": "Low",
+            "status": "PASS",
+            "details": "Dataset is a readable regular file."
+        }
+    ]
+}
