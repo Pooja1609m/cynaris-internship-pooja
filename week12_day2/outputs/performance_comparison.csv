@@ -1,0 +1,4 @@
+task,duckdb_seconds,pandas_seconds,faster_tool
+Sales by region,0.054823,0.027466,Pandas
+Sales by category,0.031963,0.033482,DuckDB
+Monthly sales trend,0.035441,0.04696,DuckDB
